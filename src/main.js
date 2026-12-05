@@ -141,12 +141,12 @@ function senderMarkup(value) {
 }
 
 function rowMarkup(row) {
-  return `<tr class="${categoryTone(row.category)}"><td class="date">${formatDate(row.orderDate)}</td><td class="date">${formatDate(row.giftDate)}</td><td class="buyer-id">${display(row.buyerId)}</td><td class="buyer">${display(row.nickname)}</td><td>${senderMarkup(row.sender)}</td><td><div class="order-item">${display(row.item)}</div><span class="order-tag">${display(row.category)}</span></td><td class="reseller">${display(row.reseller)}</td><td>${badge(row.status)}</td>${viewer ? `<td>${editButton(row)}</td>` : ''}</tr>`;
+  return `<tr class="${categoryTone(row.category)}"><td class="date">${formatDate(row.orderDate)}</td><td class="date">${formatDate(row.giftDate)}</td><td class="buyer-id">${display(row.buyerId)}</td><td class="buyer">${display(row.nickname)}</td><td class="sender-account">${senderMarkup(row.sender)}</td><td><div class="order-item">${display(row.item)}</div><span class="order-tag">${display(row.category)}</span></td><td class="reseller">${display(row.reseller)}</td><td>${badge(row.status)}</td>${viewer ? `<td>${editButton(row)}</td>` : ''}</tr>`;
 }
 
 function cardMarkup(row) {
-  const fields = [['Buyer Nickname', display(row.nickname)], ['Buyer ID', `<span class="buyer-id">${display(row.buyerId)}</span>`], ['Sender Account', senderMarkup(row.sender)], ['Order Date', formatDate(row.orderDate)], ['Gift Date (WIB)', formatDate(row.giftDate)], ['Reseller', display(row.reseller)]];
-  return `<article class="mobile-card ${categoryTone(row.category)}"><header><div><h3>${display(row.item)}</h3><span class="order-tag">${display(row.category)}</span></div>${badge(row.status)}</header><dl>${fields.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>${viewer ? `<footer><span>Kelola order</span>${editButton(row)}</footer>` : ''}</article>`;
+  const fields = [['Buyer Nickname', display(row.nickname)], ['Buyer ID', `<span class="buyer-id">${display(row.buyerId)}</span>`], ['Sender Account', senderMarkup(row.sender), 'sender-account'], ['Order Date', formatDate(row.orderDate)], ['Gift Date (WIB)', formatDate(row.giftDate)], ['Reseller', display(row.reseller)]];
+  return `<article class="mobile-card ${categoryTone(row.category)}"><header><div><h3>${display(row.item)}</h3><span class="order-tag">${display(row.category)}</span></div>${badge(row.status)}</header><dl>${fields.map(([name, value, className]) => `<div${className ? ` class="${className}"` : ''}><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>${viewer ? `<footer><span>Kelola order</span>${editButton(row)}</footer>` : ''}</article>`;
 }
 
 function renderPagination(result) {
