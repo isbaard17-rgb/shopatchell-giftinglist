@@ -1,0 +1,24 @@
+{
+  "name": "shopatchell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outfile=public/app.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
+    "@netlify/server": "^0.1.6",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "papaparse": "^5.7.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^1.0.0-beta.22",
+    "esbuild": "^0.28.2"
+  }
+}

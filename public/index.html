@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopatchell — Gift List &amp; Order Tracker</title>
+  <meta name="description" content="Pantau antrian gift Mobile Legends Shopatchell, cek jadwal pengiriman, dan cari pesananmu dengan Buyer ID atau nickname.">
+  <meta name="siteName" content="Shopatchell">
+  <meta name="siteDescription" content="Pantau antrian gift Mobile Legends Shopatchell, cek jadwal pengiriman, dan cari pesananmu dengan Buyer ID atau nickname.">
+  <meta property="og:site_name" content="Shopatchell">
+  <meta property="og:title" content="Shopatchell — Gift List &amp; Order Tracker">
+  <meta property="og:description" content="Pantau antrian gift Mobile Legends Shopatchell, cek jadwal pengiriman, dan cari pesananmu dengan Buyer ID atau nickname.">
+  <meta name="theme-color" content="#fff9fc">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C8.5 8 6 7.5 6 5.3a2.3 2.3 0 0 1 4.2-1.2L12 8Zm0 0c3.5 0 6-.5 6-2.7a2.3 2.3 0 0 0-4.2-1.2L12 8Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 2.5c.8 5.1 2.3 6.6 7.5 7.5-5.2.8-6.7 2.3-7.5 7.5-.9-5.2-2.4-6.7-7.5-7.5 5.1-.9 6.6-2.4 7.5-7.5ZM19 14v6m-3-3h6M19 3v4m-2-2h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-3.9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.7-4.8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 6h8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.5 1.1 6.3-5.5-3-5.5 3 1.1-6.3L3 9.6l6.3-.8Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l5 6-10 11L2 10l5-6Zm-5 6h20M9 4l-2 6 5 11m3-17 2 6-5 11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 16V4M7 9l5-5 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20H4v-5Zm9-9 5 5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M5 6l1 14h12l1-14M9 6V3h6v3M10 10v6m4-6v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 4v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4.6 12.5a4.5 4.5 0 0 1 6.4-6.4l1 1 1-1a4.5 4.5 0 0 1 6.4 6.4Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4h4l12 16h-4ZM20 4l-7 8m-2 1-7 7"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M8 19.4 4 20l1-3.5a8 8 0 1 1 3 2.9Z"/><path d="M9.6 8c-.4-.2-1 .2-1 .8 0 2.6 3 5.6 5.6 5.6.6 0 1-.6.8-1l-1.8-.9-.7.7a5 5 0 0 1-2.7-2.7l.7-.7Z"/></symbol>
+  </svg>
+
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="Beranda Shopatchell">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+      <span><strong>Shopatchell<span>.</span></strong><small>GIFT STUDIO</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg><time id="clock">--:--:-- WIB</time></span>
+      <button type="button" class="button admin-button" id="admin-button"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Admin</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="hero-kicker"><svg aria-hidden="true"><use href="#i-heart"/></svg> KADO MANIS BUAT KAMU!</span>
+        <h1 id="hero-title">Gift List &amp;<br><span>Order Tracker</span></h1>
+        <p>Pantau antrian gift Mobile Legends dan cek<br class="wide-break"> kapan hadiahmu siap dikirim.</p>
+        <div class="hero-tags"><span class="live-tag" id="sync"><span class="dot"></span><span id="sync-label">Memuat antrian</span></span><span class="hero-divider"></span><span>Mobile Legends: Bang Bang</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-parcel" src="/gift-orbit.svg" alt="" width="560" height="330" fetchpriority="high">
+        <svg class="hero-sparkle sparkle-rose"><use href="#i-sparkle"/></svg>
+        <svg class="hero-sparkle sparkle-lilac"><use href="#i-sparkle"/></svg>
+        <svg class="hero-sparkle sparkle-cream"><use href="#i-heart"/></svg>
+        <span class="parcel-stamp"><svg><use href="#i-heart"/></svg> Packed<br>with love</span>
+      </div>
+    </section>
+
+    <aside class="privacy">
+      <div class="privacy-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+      <p><strong>Privasi &amp; Cek Antrian</strong><span>Buyer ID disamarkan. Cari dengan <b>Full Buyer ID</b> atau <b>Nickname</b> untuk menemukan pesananmu.</span></p>
+      <span class="rule"><svg aria-hidden="true"><use href="#i-sparkle"/></svg> Aturan MLBB: Berteman min. 7 hari</span>
+    </aside>
+
+    <section class="stats" aria-label="Ringkasan antrian">
+      <article class="stat stat-violet"><span class="stat-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><div><p>Total Antrian</p><strong id="stat-total">—</strong><small id="stat-caption">Semua kategori</small></div></article>
+      <article class="stat stat-pink"><span class="stat-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><p>Berteman 7 Hari</p><strong id="stat-ready">—</strong><small>Menunggu jadwal gift</small></div></article>
+      <article class="stat stat-peach"><span class="stat-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><p>Waiting Follow</p><strong id="stat-waiting">—</strong><small>Menunggu acc pertemanan</small></div></article>
+      <article class="stat stat-mint"><span class="stat-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><p>Done / Terkirim</p><strong id="stat-done">—</strong><small>Gift selesai dikirim</small></div></article>
+    </section>
+
+    <section id="admin-tools" class="admin-tools" hidden aria-label="Alat admin">
+      <div><span class="eyebrow">SHOPATCHELL ADMIN</span><h2>Kelola pesanan</h2></div>
+      <div class="admin-actions">
+        <button type="button" class="button primary" id="new-order"><svg aria-hidden="true"><use href="#i-plus"/></svg> Input Manual</button>
+        <button type="button" class="button" id="open-ai"><svg aria-hidden="true"><use href="#i-sparkle"/></svg> Smart Input AI</button>
+        <button type="button" class="button" id="open-csv"><svg aria-hidden="true"><use href="#i-upload"/></svg> Impor CSV</button>
+      </div>
+    </section>
+
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="section-heading">
+        <div><span class="eyebrow"><svg aria-hidden="true"><use href="#i-sparkle"/></svg> GIFT QUEUE</span><h2 id="queue-title">Antrian Pesanan</h2></div>
+        <span class="result-chip" id="result-chip" aria-live="polite"><span class="dot"></span><span>Memuat order</span></span>
+      </div>
+      <div id="categories" class="category-list" role="group" aria-label="Kategori"><button type="button" class="category active" aria-pressed="true" data-category=""><svg aria-hidden="true"><use href="#i-grid"/></svg> Semua Kategori</button></div>
+      <div class="queue-card">
+        <div class="filter-box">
+          <div class="filter-main">
+            <form class="search" id="search-form" role="search">
+              <svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" aria-label="Cari pesanan" placeholder="Cari Buyer ID, Nickname, atau Sender Account…" maxlength="100" autocomplete="off"><button class="icon-button search-clear" type="button" id="clear-search" aria-label="Hapus pencarian" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </form>
+            <div class="filter-side">
+              <label class="date-field" id="date-field"><span><svg aria-hidden="true"><use href="#i-calendar"/></svg> <span id="date-label">Tanggal Gift (WIB)</span></span><input type="date" id="gift-filter" aria-label="Tanggal Gift (WIB)"></label>
+              <select id="reseller-filter" class="field" aria-label="Reseller"><option value="">Semua Reseller</option></select>
+            </div>
+          </div>
+          <div class="filter-status">
+            <span class="filter-label">Status:</span>
+            <div class="status-options" role="group" aria-label="Filter status" id="statuses">
+              <button type="button" data-status="" aria-pressed="true" class="status-option active">Semua Status</button>
+              <button type="button" data-status="ready" aria-pressed="false" class="status-option"><span class="dot tone-ready"></span>Berteman 7 Hari</button>
+              <button type="button" data-status="waiting" aria-pressed="false" class="status-option"><span class="dot tone-waiting"></span>Waiting Follow</button>
+              <button type="button" data-status="done" aria-pressed="false" class="status-option"><span class="dot tone-done"></span>Done</button>
+            </div>
+            <button type="button" class="text-button reset" id="reset-filters" hidden>Reset filter</button>
+          </div>
+        </div>
+
+        <div class="queue-table" id="queue-table">
+          <table>
+            <thead><tr><th scope="col">Order Date</th><th scope="col">Gift Date (WIB)</th><th scope="col">Buyer ID</th><th scope="col">Buyer Nickname</th><th scope="col">Sender Account</th><th scope="col">Item / Skin</th><th scope="col">Reseller</th><th scope="col">Status</th><th scope="col" id="action-head" hidden>Aksi</th></tr></thead>
+            <tbody id="orders" aria-busy="true"><tr><td colspan="8"><div class="skeleton"></div></td></tr><tr><td colspan="8"><div class="skeleton"></div></td></tr><tr><td colspan="8"><div class="skeleton"></div></td></tr></tbody>
+          </table>
+        </div>
+        <div class="mobile-orders" id="mobile-orders" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="empty" id="empty" hidden>
+          <span class="empty-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><h3 id="empty-title"></h3><p id="empty-caption"></p><button type="button" class="button" id="empty-action" hidden></button>
+        </div>
+        <div class="pagination" id="pagination" hidden><p id="page-summary"></p><div id="page-buttons" role="group" aria-label="Navigasi halaman"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <section class="footer-contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><svg aria-hidden="true"><use href="#i-heart"/></svg> Sapa Shopatchell</h2>
+      <div class="contact-links">
+        <a class="contact-link contact-x" href="https://x.com/shopatchell"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="visually-hidden">X: </span>@shopatchell</a>
+        <a class="contact-link contact-wa" href="https://wa.me/6281344665002"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="visually-hidden">WhatsApp: </span>+62 813-4466-5002</a>
+      </div>
+    </section>
+    <div class="footer-meta">
+      <span><svg aria-hidden="true"><use href="#i-gift"/></svg> <strong>Shopatchell.</strong> Gift List &amp; Order Tracker</span>
+      <span><svg aria-hidden="true"><use href="#i-clock"/></svg> Jam situs &amp; jadwal gift WIB</span>
+    </div>
+  </footer>
+
+  <dialog id="auth-dialog" class="dialog" aria-labelledby="auth-title">
+    <button type="button" class="icon-button close-dialog" data-close aria-label="Tutup"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <span class="dialog-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+    <h2 id="auth-title">Masuk sebagai admin</h2><p id="auth-caption">Kelola antrian gift Shopatchell dengan akun admin.</p>
+    <form id="auth-form">
+      <label id="email-wrap">Email<input class="field" id="auth-email" type="email" autocomplete="username" required></label>
+      <label id="password-wrap">Kata sandi<input class="field" id="auth-password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <button class="button primary full" id="auth-submit" type="submit">Masuk</button>
+      <button class="text-button full" id="auth-switch" type="button">Lupa kata sandi?</button>
+    </form>
+    <div id="session-tools" hidden><button type="button" id="logout" class="button full">Keluar dari admin</button></div>
+  </dialog>
+
+  <dialog id="order-dialog" class="dialog dialog-wide" aria-labelledby="order-title">
+    <button type="button" class="icon-button close-dialog" data-close aria-label="Tutup"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <span class="dialog-icon"><svg aria-hidden="true"><use href="#i-edit"/></svg></span>
+    <h2 id="order-title">Input Manual</h2><p>Tambah atau perbarui pesanan Shopatchell.</p>
+    <form id="order-form" class="order-form">
+      <label>Kategori<input class="field" name="category" list="category-suggestions" maxlength="70" required></label>
+      <label>Item / Skin<input class="field" name="item" maxlength="140" required></label>
+      <label>Buyer Nickname<input class="field" name="nickname" maxlength="90" required></label>
+      <label>Full Buyer ID<input class="field" name="buyerId" maxlength="60"></label>
+      <label>Order Date<input class="field" name="orderDate" type="date" required></label>
+      <label>Jam Order (WIB)<input class="field" name="orderTime" type="time"></label>
+      <label><span class="label-row">Gift Date (WIB) <button class="text-button" type="button" id="add-week">+7 hari</button></span><input class="field" name="giftDate" type="date"></label>
+      <label>Status<select class="field" name="status"><option value="waiting">Waiting Follow</option><option value="ready">Berteman 7 Hari</option><option value="done">Done / Terkirim</option></select></label>
+      <label>Sender Account<input class="field" name="sender" maxlength="90"></label>
+      <label>Reseller<input class="field" name="reseller" maxlength="90"></label>
+      <label class="span-two">Catatan Internal<textarea class="field" name="notes" maxlength="500" rows="2"></textarea></label>
+      <p class="form-error span-two" id="order-error" role="alert" hidden></p>
+      <div class="dialog-actions span-two"><button type="button" class="button danger" id="delete-order" hidden><svg aria-hidden="true"><use href="#i-trash"/></svg> Hapus</button><button type="button" class="button" data-close>Batal</button><button type="submit" class="button primary" id="order-submit">Simpan order</button></div>
+    </form>
+    <datalist id="category-suggestions"></datalist>
+  </dialog>
+
+  <dialog id="import-dialog" class="dialog dialog-wide" aria-labelledby="import-title">
+    <button type="button" class="icon-button close-dialog" data-close aria-label="Tutup"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <span class="dialog-icon"><svg aria-hidden="true" id="import-icon"><use href="#i-sparkle"/></svg></span>
+    <h2 id="import-title">Smart Input AI</h2><p id="import-caption"></p>
+    <form id="import-form">
+      <div id="ai-inputs">
+        <label>Chat pesanan<textarea class="field" id="chat" rows="4" maxlength="12000" placeholder="Tempel chat pesanan di sini…"></textarea></label>
+        <label class="upload"><svg aria-hidden="true"><use href="#i-upload"/></svg><span><b>Unggah atau tempel screenshot</b><small id="image-name">PNG, JPG, atau WebP · maksimal 5 MB</small></span><input type="file" id="screenshot" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="upload-note">Chat dan gambar diproses oleh AI. Hapus informasi pembayaran atau data sensitif sebelum mengirim.</p>
+      </div>
+      <div id="csv-inputs" hidden>
+        <label class="upload"><svg aria-hidden="true"><use href="#i-upload"/></svg><span><b>Pilih file CSV</b><small id="csv-name">Maksimal 500 order per file</small></span><input type="file" id="csv" accept=".csv,text/csv"></label>
+        <button type="button" id="csv-template" class="text-button"><svg aria-hidden="true"><use href="#i-download"/></svg> Unduh template CSV</button>
+      </div>
+      <div id="draft-preview" hidden></div>
+      <p class="form-error" id="import-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Batal</button><button type="submit" class="button primary" id="import-submit">Buat draft</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title"><h2 id="delete-title">Hapus pesanan?</h2><p>Pesanan yang dihapus tidak bisa dikembalikan.</p><div class="dialog-actions"><button type="button" class="button" data-close>Batal</button><button type="button" class="button danger" id="confirm-delete">Hapus pesanan</button></div><p class="form-error" id="delete-error" role="alert" hidden></p></dialog>
+  <div class="toast" id="toast" role="status" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+</body>
+</html>
